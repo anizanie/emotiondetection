@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionIQ - Gender Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #f0f4ff;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --marah: #ef4444;
+            --jijik: #f97316;
+            --takut: #eab308;
+            --gembira: #10b981;
+            --neutral: #64748b;
+            --sedih: #3b82f6;
+            --terkejut: #8b5cf6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--dark);
+        }
+        
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+        }
+        
+        nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Main container */
+        .analysis-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            min-height: calc(100vh - 75px - 88px); /* Viewport height minus header and footer */
+        }
+        
+        /* Sidebar */
+        .analysis-sidebar {
+            width: 30%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: 16px 0 0 16px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Circle decoration */
+        .analysis-sidebar::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            bottom: -150px;
+            right: -150px;
+            z-index: 0;
+        }
+        
+        .analysis-sidebar::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            top: -100px;
+            right: -100px;
+            z-index: 0;
+        }
+        
+        .sidebar-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .analysis-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+        
+        .analysis-subtitle {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 3rem;
+            line-height: 1.1;
+        }
+        
+        .meta-info {
+            margin-top: 2rem;
+        }
+        
+        .meta-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .meta-label {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            opacity: 0.8;
+        }
+        
+        .meta-value {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        /* Main content area */
+        .analysis-content {
+            width: 70%;
+            background-color: white;
+            border-radius: 0 16px 16px 0;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .analysis-text {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #475569;
+            font-size: 1.05rem;
+        }
+        
+        .highlight {
+            background-color: var(--secondary);
+            color: var(--primary-dark);
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .back-btn {
+            position: absolute;
+            bottom: 2rem;
+            right: 2rem;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            background-color: var(--primary-dark);
+        }
+        
+        /* Visualization area */
+        .visualization {
+            margin: 2.5rem 0;
+            background-color: var(--light);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        
+        .visualization-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .chart-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        
+        .chart {
+            flex: 1;
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .chart-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            text-align: center;
+        }
+        
+        .chart-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: auto;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-copyright {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .zoomable-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+            cursor: zoom-in;
+        }
+
+        .zoomable-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">E</div>
+                <div class="logo-text">Emotion<span>IQ</span></div>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/demo">Demo</a>
+                <a href="/gender_analysis" class="active">Analysis</a>
+            </nav>
+        </div>
+    </header>
+    <main class="analysis-container">
+        <aside class="analysis-sidebar">
+        <div class="sidebar-content">
+            <h1 class="analysis-title">Gender-Based</h1>
+            <h2 class="analysis-subtitle">Analysis</h2>
+            <div class="meta-info">
+            <div class="meta-item">
+                <div class="meta-label">Emotion Detected:</div>
+                <div class="meta-value" id="detected-emotion">-</div>
+            </div>
+            <div class="meta-item">
+                <div class="meta-label">Gender Detected:</div>
+                <div class="meta-value" id="detected-gender">-</div>
+            </div>
+            </div>
+        </div>
+        </aside>
+
+
+    <div class="analysis-content" id="analysisContent">
+        <p class="analysis-text" id="genderContent1"></p>
+        <p class="analysis-text" id="genderContent2"></p>
+
+        <div class="visualization">
+            <h3 class="visualization-title">Gender Differences in Emotional Expression</h3>
+
+            <div class="chart-container">
+                <div class="chart">
+                    <h4 class="chart-title">Emotions Trend</h4>
+                    <img id="emotrendImg" src="" alt="Emotion Trend" class="zoomable-img" />
+                </div>
+
+                <div class="chart">
+                    <h4 class="chart-title">Emotions Distributions by Genders</h4>
+                    <img id="genderImg" src="" alt="Emotions Distribution" class="zoomable-img" />
+                </div>
+            </div>
+        </div>
+    
+
+        <p class="analysis-text" id="combinedContent"></p>
+        <p class="analysis-text">
+            EmotionIQ's analysis suggests that understanding these gender-based differences in emotional expression can provide valuable insights for fields ranging from entertainment and media to psychology and human-computer interaction.
+        </p>
+
+        <a href="/demo" class="back-btn">→</a>
+    </div>
+</main>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const emotionMap = {
+            sedih: 'sad',
+            gembira: 'happy',
+            marah: 'angry',
+            jijik: 'disgust',
+            takut: 'fear',
+            terkejut: 'surprise',
+            neutral: 'neutral'
+        };
+
+        const genderMap = {
+            perempuan: 'female',
+            lelaki: 'male'
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const rawEmotion = urlParams.get('emotion')?.toLowerCase() || 'surprise';
+        const rawGender = urlParams.get('gender')?.toLowerCase() || 'female';
+
+        const emotion = emotionMap[rawEmotion] || 'surprise';
+        const gender = genderMap[rawGender] || 'female';
+
+
+        const content = {
+            surprise: {
+                female: `When a woman experiences surprise, she may exhibit <span class="highlight">wide eyes</span>, <span class="highlight">raised eyebrows</span>, and <span class="highlight">a sharp intake of breath</span>. These reactions are often spontaneous and amplified due to higher expressiveness.`,
+                male: `Men experiencing surprise often respond with <span class="highlight">subtle facial shifts</span> and <span class="highlight">increased alertness</span>, reflecting a more restrained but attentive reaction.`,
+            },
+            fear: {
+                female: `Females tend to express fear through <span class="highlight">visible distress</span>, <span class="highlight">vocal reactions</span>, and <span class="highlight">withdrawal gestures</span>. These behaviors are linked to heightened emotional sensitivity.`,
+                male: `In males, fear may manifest as <span class="highlight">tense silence</span>, <span class="highlight">guarded posture</span>, or <span class="highlight">defensive actions</span>. Cultural expectations often lead to more controlled displays.`,
+            },
+            happy: {
+                female: `Female happiness is often shown through <span class="highlight">broad smiles</span>, <span class="highlight">open body language</span>, and <span class="highlight">social engagement</span>, reflecting emotional openness.`,
+                male: `Male happiness may be expressed through <span class="highlight">relaxed facial muscles</span>, <span class="highlight">light laughter</span>, and <span class="highlight">subtle cues</span> rather than overt expressions.`,
+            },
+            sad: {
+                female: `Females may openly express sadness through <span class="highlight">tears</span>, <span class="highlight">soft vocal tones</span>, or <span class="highlight">withdrawal</span>, aligning with cultural acceptance of emotional vulnerability.`,
+                male: `Males often suppress sadness, displaying it via <span class="highlight">downcast eyes</span>, <span class="highlight">quiet demeanor</span>, or <span class="highlight">emotional withdrawal</span>.`,
+            },
+            angry: {
+                female: `Women may express anger with <span class="highlight">frustrated tone</span>, <span class="highlight">assertive speech</span>, and <span class="highlight">facial tension</span>, often modulated by social expectations.`,
+                male: `Anger in males is typically shown through <span class="highlight">raised voice</span>, <span class="highlight">intense gaze</span>, and <span class="highlight">physical dominance</span>, often accepted in social settings.`,
+            },
+            disgust: {
+                female: `Female expressions of disgust include <span class="highlight">facial grimacing</span>, <span class="highlight">nasal wrinkling</span>, and <span class="highlight">avoidant gestures</span>.`,
+                male: `Men may show disgust through <span class="highlight">abrupt body language</span> and <span class="highlight">minimal verbal response</span>, typically more muted.`,
+            },
+            neutral: {
+                female: `In a neutral emotional state, women may still display <span class="highlight">microexpressions</span> that hint at underlying feelings.`,
+                male: `Males often maintain a <span class="highlight">stoic appearance</span>, with less variability in facial expression during neutral states.`,
+            }
+        };
+
+        // Default fallback
+        const emotionContent = content[emotion] || content['surprise'];
+
+        document.getElementById('genderContent1').innerHTML = emotionContent[gender] || emotionContent['female'];
+        document.getElementById('genderContent2').innerHTML = (gender === 'female' ? content[emotion].male : content[emotion].female);
+
+        document.getElementById('combinedContent').innerHTML =
+            `This comparison shows how <span class="highlight">${gender}</span> individuals express <span class="highlight">${emotion}</span> differently, contributing to more nuanced emotional storytelling.`;
+        
+            // Display the detected emotion and gender labels
+        document.getElementById('detected-emotion').textContent = emotion.charAt(0).toUpperCase() + emotion.slice(1);
+        document.getElementById('detected-gender').textContent = gender.charAt(0).toUpperCase() + gender.slice(1);
+
+            // Fetch base64 charts from the backend based on detected emotion/gender
+        const emotionSequence = JSON.parse(localStorage.getItem('emotionSequence') || '[]');
+        const genderSequence = JSON.parse(localStorage.getItem('genderSequence') || '[]');
+
+
+        function fetchCharts(emotionArray, genderArray) {
+            console.log(" Calling /generate_charts with:", emotionArray, genderArray);  // Debug log
+            fetch('/generate_charts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ emotions: emotionArray, genders: genderArray })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(" Received base64 images");  // Debug
+                if (data.emotrend_base64) {
+                document.getElementById('emotrendImg').src = data.emotrend_base64;
+            }
+            if (data.gender_base64) {
+                document.getElementById('genderImg').src = data.gender_base64;
+            }
+            })
+            .catch(error => {
+                console.error('Error fetching charts:', error);
+            });
+        }
+
+        function handleDetectionResult(result) {
+            if (result.faces && result.faces.length > 0) {
+                const emotion = result.faces[0].emotion;
+                const gender = result.faces[0].gender;  // keep as 'male' or 'female'
+
+
+                emotionSequence.push(emotion);
+                genderSequence.push(gender);
+
+                // Limit to last 100
+                if (emotionSequence.length > 100) {
+                    emotionSequence.shift();
+                    genderSequence.shift();
+                }
+
+                // Generate charts
+                fetchCharts(emotionSequence, genderSequence);
+            }
+        }
+
+        // Example: calling detection endpoint once
+        function detectAndUpdate() {
+            fetch('/process_frame', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image_data: base64ImageData }) // assume base64ImageData is set elsewhere
+            })
+            .then(response => response.json())
+            .then(result => {
+                handleDetectionResult(result);
+            });
+        }
+
+        if (emotionSequence.length > 0 && genderSequence.length > 0) {
+            fetchCharts(emotionSequence, genderSequence);
+
+            // Optional: clear for next session
+            localStorage.removeItem('emotionSequence');
+            localStorage.removeItem('genderSequence');
+        } else {
+            console.log("No stored detection data found. Charts will not be generated.");
+        }
+    });
+
+    
+        
+    </script>
+    
+
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">EmotionIQ</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/demo">Demo</a>
+                <a href="/gender_analysis">Analysis</a>
+            </div>
+            <div class="footer-copyright">© 2025 EmotionIQ. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

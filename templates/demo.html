@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmotionIQ - Live Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #f0f4ff;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --marah: #ef4444;
+            --jijik: #f97316;
+            --takut: #eab308;
+            --gembira: #10b981;
+            --neutral: #64748b;
+            --sedih: #3b82f6;
+            --terkejut: #8b5cf6;
+            --card-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header styles - modernized */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+        
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--dark);
+        }
+        
+        nav {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+            transition: var(--transition);
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        nav a.active {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 10px rgba(79, 70, 229, 0.3);
+        }
+        
+        /* Demo container - enhanced */
+        .demo-container {
+            max-width: 1280px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .demo-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .demo-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .demo-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Demo card - improved */
+        .demo-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* Camera view */
+        .camera-view {
+            padding: 0;
+        }
+        
+        .camera-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .camera-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .camera-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .camera-btn {
+            background-color: var(--secondary);
+            color: var(--dark);
+            border: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s ease;
+        }
+        
+        .camera-btn:hover {
+            background-color: #e2e8f0;
+        }
+        
+        .camera-btn.primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .camera-btn.primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .camera-btn.danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .camera-btn.danger:hover {
+            background-color: #dc2626;
+        }
+        
+        .camera-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .camera-body {
+            display: flex;
+        }
+        
+        .camera-feed {
+            width: 70%;
+            position: relative;
+            background-color: #000;
+            min-height: 500px;
+        }
+        
+        .video-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        #video-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        #canvas-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .camera-status {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .status-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--warning);
+        }
+        
+        .status-indicator.active {
+            background-color: var(--success);
+        }
+        
+        .camera-results {
+            width: 30%;
+            padding: 1.5rem;
+            border-left: 1px solid #e2e8f0;
+            background-color: var(--light);
+            overflow-y: auto;
+            max-height: 500px;
+        }
+        
+        .results-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .emotion-bars {
+            margin-bottom: 2rem;
+        }
+        
+        .emotion-bar {
+            margin-bottom: 1rem;
+        }
+        
+        .emotion-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .emotion-label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .emotion-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .bar-marah { background-color: var(--marah); }
+        .bar-jijik { background-color: var(--jijik); }
+        .bar-takut { background-color: var(--takut); }
+        .bar-gembira { background-color: var(--gembira); }
+        .bar-sedih { background-color: var(--sedih); }
+        .bar-terkejut { background-color: var(--terkejut); }
+        .bar-neutral { background-color: var(--neutral); }
+        
+        .detection-result {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .result-row {
+            display: flex;
+            margin-bottom: 1rem;
+        }
+        
+        .result-label {
+            font-weight: 500;
+            width: 120px;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .result-value {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .analysis-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .analysis-btn:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .error-message {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--danger);
+            color: var(--danger);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            display: none;
+        }
+        
+        .debug-console {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.8rem;
+            max-height: 200px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 3rem 0;
+            margin-top: auto;
+        }
+        
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .footer-copyright {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo">
+                <div class="logo-icon">E</div>
+                <div class="logo-text">Emotion<span>IQ</span></div>
+            </a>
+            <nav>
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/demo" class="active">Demo</a>
+                <a href="/gender_analysis">Analysis</a>
+            </nav>
+        </div>
+    </header>
+    
+    <main class="demo-container">
+        <div class="demo-header">
+            <h1 class="demo-title">Emotion Detection Demo</h1>
+            <p class="demo-subtitle">Experience our real-time emotion detection technology in action.</p>
+        </div>
+        
+        <div class="error-message" id="errorBox">
+            <p id="errorMsg"></p>
+        </div>
+        
+        <div class="demo-card">
+            <div class="camera-view" id="camera-view">
+                <div class="camera-header">
+                    <h2 class="camera-title">Live Emotion Detection</h2>
+                    <div class="camera-controls">
+                        <button id="startBtn" class="camera-btn primary">Start Camera</button>
+                        <button id="stopBtn" class="camera-btn danger" disabled>Stop Camera</button>
+                        <button id="debugBtn" class="camera-btn">Debug</button>
+                        <button id="testBtn" class="camera-btn">Test</button>
+                    </div>
+                </div>
+                
+                <div class="camera-body">
+                    <div class="camera-feed">
+                        <div class="video-container">
+                            <video id="video-feed" autoplay muted playsinline></video>
+                            <canvas id="canvas-overlay"></canvas>
+                        </div>
+                        <div class="camera-status">
+                            <div class="status-indicator" id="status-indicator"></div>
+                            <span id="status-text">Camera inactive</span>
+                        </div>
+                    </div>
+                    
+                    <div class="camera-results">
+                        <h3 class="results-title">Detection Results</h3>
+                        
+                        <div class="emotion-bars">
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Marah</span>
+                                    <span class="emotion-value" id="marah-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-marah" id="marah-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Jijik</span>
+                                    <span class="emotion-value" id="jijik-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-jijik" id="jijik-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Takut</span>
+                                    <span class="emotion-value" id="takut-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-takut" id="takut-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Gembira</span>
+                                    <span class="emotion-value" id="gembira-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-gembira" id="gembira-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Sedih</span>
+                                    <span class="emotion-value" id="sedih-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-sedih" id="sedih-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Terkejut</span>
+                                    <span class="emotion-value" id="terkejut-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-terkejut" id="terkejut-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="emotion-bar">
+                                <div class="emotion-header">
+                                    <span class="emotion-label">Neutral</span>
+                                    <span class="emotion-value" id="neutral-value">0%</span>
+                                </div>
+                                <div class="bar-container">
+                                    <div class="bar bar-neutral" id="neutral-bar" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="detection-result">
+                           
+                            <div class="result-row">
+                                <div class="result-label">Emosi:</div>
+                                <div class="result-value" id="emotion-detected">Waiting...</div>
+                            </div>
+                            <div class="result-row">
+                                <div class="result-label">Jantina:</div>
+                                <div class="result-value" id="gender-detected">Waiting...</div>
+                            </div>
+                            
+                                <button class="analysis-btn" onclick="redirectToAnalysis()">View Gender Analysis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="debug-console" id="debugConsole">
+            <div id="debugOutput"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">EmotionIQ</div>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/demo">Demo</a>
+                <a href="/gender_analysis">Analysis</a>
+            </div>
+            <div class="footer-copyright">© 2025 EmotionIQ. All rights reserved.</div>
+        </div>
+    </footer>
+    
+    <script>
+        
+        // Map backend English emotions to Malay + bar IDs
+        const emotionMap = {
+            angry: 'marah',
+            disgust: 'jijik',
+            fear: 'takut',
+            happy: 'gembira',
+            sad: 'sedih',
+            surprise: 'terkejut',
+            neutral: 'neutral'
+        };
+
+
+        let emotionSequence = [];
+        let genderSequence = [];
+
+        // Simple JavaScript - easy to understand
+        console.log('EmotionIQ Demo Started');
+        
+        // Get elements
+        const video = document.getElementById('video-feed');
+        const canvas = document.getElementById('canvas-overlay');
+        const ctx = canvas.getContext('2d');
+        const startBtn = document.getElementById('startBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const debugBtn = document.getElementById('debugBtn');
+        const testBtn = document.getElementById('testBtn');
+        const statusIndicator = document.getElementById('status-indicator');
+        const statusText = document.getElementById('status-text');
+        const errorBox = document.getElementById('errorBox');
+        const errorMsg = document.getElementById('errorMsg');
+        const debugConsole = document.getElementById('debugConsole');
+        const debugOutput = document.getElementById('debugOutput');
+        
+        // Simple variables
+        let stream = null;
+        let processing = false;
+        let processInterval = null;
+        let debugMode = false;
+        let emotions = ['marah', 'jijik', 'takut', 'gembira', 'neutral', 'sedih', 'terkejut'];
+        
+        // Simple logging function
+        function debugLog(message) {
+            console.log(message);
+            if (debugMode) {
+                const timestamp = new Date().toLocaleTimeString();
+                debugOutput.innerHTML += `<div>[${timestamp}] ${message}</div>`;
+                debugOutput.scrollTop = debugOutput.scrollHeight;
+            }
+        }
+        
+        // Toggle debug console
+        debugBtn.addEventListener('click', function() {
+            debugMode = !debugMode;
+            debugConsole.style.display = debugMode ? 'block' : 'none';
+            debugBtn.textContent = debugMode ? 'Hide Debug' : 'Debug';
+            if (debugMode) {
+                debugOutput.innerHTML = '<div>Debug mode enabled</div>';
+            }
+        });
+        
+        // Test models
+        testBtn.addEventListener('click', function() {
+            debugLog('Testing models...');
+            
+            fetch('/test')
+                .then(response => response.json())
+                .then(data => {
+                    debugLog('Test results: ' + JSON.stringify(data, null, 2));
+                    
+                    let message = 'Model Status:\n';
+                    message += 'Emotion: ' + data.emotion_model + '\n';
+                    message += 'Gender: ' + data.gender_model + '\n';
+                    message += 'Face Detector: ' + data.face_detector;
+                    
+                    alert(message);
+                })
+                .catch(err => {
+                    debugLog('Test error: ' + err.message);
+                    showError('Test failed: ' + err.message);
+                });
+        });
+        
+        // Start camera
+        startBtn.addEventListener('click', startCamera);
+        stopBtn.addEventListener('click', stopCamera);
+        
+        function startCamera() {
+            debugLog('Starting camera...');
+            
+            navigator.mediaDevices.getUserMedia({ 
+                video: { width: 640, height: 480 } 
+            })
+            .then(function(mediaStream) {
+                stream = mediaStream;
+                video.srcObject = stream;
+                
+                video.onloadedmetadata = function() {
+                    debugLog('Video loaded: ' + video.videoWidth + 'x' + video.videoHeight);
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
+                    
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                    statusIndicator.classList.add('active');
+                    statusText.textContent = 'Scanning for faces';
+                    hideError();
+                    
+                    // Start processing frames every 1 second (simple)
+                    processInterval = setInterval(processFrame, 1000);
+                    debugLog('Started frame processing');
+                };
+            })
+            .catch(function(err) {
+                debugLog('Camera error: ' + err.message);
+                showError("Camera error: " + err.message);
+            });
+        }
+        
+        function stopCamera() {
+            debugLog('Stopping camera...');
+            
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                video.srcObject = null;
+                stream = null;
+                debugLog('Camera stream stopped');
+            }
+            if (processInterval) {
+                clearInterval(processInterval);
+                processInterval = null;
+                debugLog('Processing interval cleared');
+            }
+            
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            startBtn.disabled = false;
+            stopBtn.disabled = true;
+            statusIndicator.classList.remove('active');
+            statusText.textContent = 'Camera inactive';
+            
+            // Reset emotion bars
+            emotions.forEach(emotion => {
+                const bar = document.getElementById(emotion + '-bar');
+                const value = document.getElementById(emotion + '-value');
+                if (bar) bar.style.width = '0%';
+                if (value) value.textContent = '0%';
+            });
+            
+            // Reset detection results
+            document.getElementById('emotion-detected').textContent = 'Waiting...';
+            document.getElementById('gender-detected').textContent = 'Waiting...';
+        }
+        
+        function processFrame() {
+            if (processing || !stream) return;
+            
+            processing = true;
+            debugLog('Processing frame...');
+            
+            try {
+                // Draw current frame to canvas
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const imageData = canvas.toDataURL('image/jpeg', 0.8);
+                
+                debugLog('Captured frame data length: ' + imageData.length);
+                
+                // Send to server for processing
+                fetch('/process_frame', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        image_data: imageData
+                    })
+                })
+                .then(response => {
+                    debugLog('Server response status: ' + response.status);
+                    
+                    if (!response.ok) {
+                        throw new Error('Server error: ' + response.status);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    debugLog('Received response: ' + JSON.stringify(data));
+                    handleProcessingResults(data);
+                })
+                .catch(err => {
+                    debugLog('Processing error: ' + err.message);
+                    statusText.textContent = 'Error processing frame';
+                    showError('Processing error: ' + err.message);
+                })
+                .finally(() => {
+                    processing = false;
+                });
+            } catch (err) {
+                debugLog('Frame capture error: ' + err.message);
+                processing = false;
+            }
+        }
+        
+        function redirectToAnalysis() {
+            const emotion = document.getElementById('emotion-detected').textContent.toLowerCase();
+            const gender = document.getElementById('gender-detected').textContent.toLowerCase();
+
+            if (emotion === 'waiting...' || gender === 'waiting...') {
+                alert('Please detect emotion and gender before viewing analysis.');
+                return;
+            }
+
+            // Save sequences from live detection (global variables you defined earlier)
+            localStorage.setItem('emotionSequence', JSON.stringify(emotionSequence));
+            localStorage.setItem('genderSequence', JSON.stringify(genderSequence));
+
+            const url = `/gender_analysis?emotion=${encodeURIComponent(emotion)}&gender=${encodeURIComponent(gender)}`;
+            window.location.href = url;
+        }
+
+        
+
+        function handleProcessingResults(data) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            if (data.error) {
+                debugLog('Server error: ' + data.error);
+                showError('Server error: ' + data.error);
+                return;
+            }
+            
+            if (data.has_face) {
+                statusText.textContent = 'Face detected (' + data.faces.length + ')';
+                debugLog('Processing ' + data.faces.length + ' faces');
+                
+                // Process detected faces
+                data.faces.forEach((face, index) => {
+                    debugLog('Face ' + (index + 1) + ': ' + face.emotion + ' (' + face.emotion_probability.toFixed(1) + '%), ' + face.gender_label);
+                    
+                    // Update emotion bars with probabilities
+                   if (face.emotion_probabilities) {
+                        const probs = Object.values(face.emotion_probabilities);
+                        const total = probs.reduce((sum, p) => sum + p, 0);
+                        
+                        for (const [engEmotion, prob] of Object.entries(face.emotion_probabilities)) {
+                            const mappedEmotion = emotionMap[engEmotion.toLowerCase()] || engEmotion.toLowerCase();
+                            const percentage = total > 0 ? ((prob / total) * 100).toFixed(1) : 0;
+                            const bar = document.getElementById(mappedEmotion + '-bar');
+                            const value = document.getElementById(mappedEmotion + '-value');
+
+                            if (bar && value) {
+                                bar.style.width = percentage + '%';
+                                value.textContent = percentage + '%';
+                            }
+                        }
+                    }
+
+
+                    
+                    // Update detection results (use first face)
+                    if (index === 0) {
+                        const detectedEmotion = emotionMap[face.emotion.toLowerCase()] || face.emotion.toLowerCase();
+                        const detectedGender = face.gender_label.toLowerCase();
+
+                        // Update labels on screen
+                        document.getElementById('emotion-detected').textContent = detectedEmotion;
+                        document.getElementById('gender-detected').textContent = detectedGender;
+
+                        // Push to sequence arrays
+                        emotionSequence.push(detectedEmotion);
+                        genderSequence.push(detectedGender === 'female' ? 1 : 0);
+
+                        // Limit array length (e.g. 100 max)
+                        if (emotionSequence.length > 100) emotionSequence.shift();
+                        if (genderSequence.length > 100) genderSequence.shift();
+                    }
+                    
+                    // Draw rectangle around face
+                    ctx.strokeStyle = getEmotionColor(face.emotion);
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(face.x, face.y, face.width, face.height);
+                    
+                    // Draw emotion label
+                    const emotionLabel = face.emotion + ': ' + face.emotion_probability.toFixed(1) + '%';
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                    ctx.fillRect(face.x, face.y - 35, 200, 30);
+                    
+                    ctx.fillStyle = getEmotionColor(face.emotion);
+                    ctx.font = '16px Inter';
+                    ctx.fillText(emotionLabel, face.x + 5, face.y - 15);
+                    
+                    // Draw gender label if available
+                    if (face.gender_label) {
+                        ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+                        ctx.fillRect(face.x, face.y + face.height + 5, 100, 25);
+                        ctx.fillStyle = 'white';
+                        ctx.font = '14px Inter';
+                        ctx.fillText(face.gender_label, face.x + 5, face.y + face.height + 20);
+                    }
+                });
+            } else {
+                statusText.textContent = 'Scanning for faces';
+                debugLog('No faces detected');
+            }
+            
+            hideError();
+        }
+        
+        function getEmotionColor(emotion) {
+            const colors = {
+                'marah': '#ef4444',
+                'jijik': '#f97316',
+                'takut': '#eab308',
+                'gembira': '#10b981',
+                'neutral': '#64748b',
+                'sedih': '#3b82f6',
+                'terkejut': '#8b5cf6'
+                
+            };
+            const mappedEmotion = emotionMap[emotion] || emotion;
+            return colors[mappedEmotion] || '#ffffff';
+            
+        }
+        
+        function showError(message) {
+            errorMsg.textContent = message;
+            errorBox.style.display = 'block';
+            debugLog('Error displayed: ' + message);
+        }
+        
+        function hideError() {
+            errorBox.style.display = 'none';
+        }
+        
+        // Check browser support
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            showError("Your browser doesn't support camera access. Please use a modern browser like Chrome, Firefox, or Edge.");
+            startBtn.disabled = true;
+            debugLog('Browser does not support camera access');
+        } else {
+            debugLog('Browser supports camera access');
+        }
+        
+        // Test server connection on page load
+        fetch('/test')
+            .then(response => {
+                if (response.ok) {
+                    debugLog('Server connection successful');
+                    return response.json();
+                } else {
+                    throw new Error('Server responded with status: ' + response.status);
+                }
+            })
+            .then(data => {
+                debugLog('Server models: ' + JSON.stringify(data));
+            })
+            .catch(err => {
+                debugLog('Server connection failed: ' + err.message);
+                showError('Cannot connect to server. Please ensure the Flask app is running.');
+            });
+
+            
+    </script>
+</body>
+</html>
